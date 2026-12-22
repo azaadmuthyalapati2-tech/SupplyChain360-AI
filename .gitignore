@@ -221,3 +221,49 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# ==========================================
+# SupplyChain360-AI Project Configuration
+# ==========================================
+
+# Environment secrets
+.env.*
+!.env.example
+
+# Application logs
+/logs/
+
+# Local datasets
+/data/raw/
+/data/processed/
+
+# Trained ML models
+/models/
+*.pkl
+*.joblib
+
+# Vector database local storage
+/qdrant_storage/
+
+# PostgreSQL local storage
+/postgres_data/
+
+# Redis local storage
+/redis_data/
+
+# Frontend dependencies
+node_modules/
+
+# Frontend build files
+/frontend/dist/
+/frontend/build/
+
+# Local credentials
+/secrets/
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
