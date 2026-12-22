@@ -1,24 +1,38 @@
 
 from src.core.logger import AppLogger
+from src.core.exceptions import DataValidationError
 
 logger = AppLogger.setup_logger()
 
 
-def main():
+class InventoryValidator:
 
-    logger.debug("Debugging application")
+    @staticmethod
+    def validate_stock(quantity):
+
+        if quantity < 0:
+            raise DataValidationError(
+                "Inventory quantity cannot be negative"
+            )
+
+        logger.info("Inventory quantity validated: %s", quantity)
+
+        return quantity
+
+
+def main():
 
     logger.info("SupplyChain360-AI application started")
 
-    logger.info("Initializing inventory module")
+    try:
+        InventoryValidator.validate_stock(100)
+        InventoryValidator.validate_stock(-50)
 
-    logger.warning("Sample warning: Low inventory detected")
+    except DataValidationError as e:
+        logger.error("Validation failed: %s", e)
 
-    logger.error("Sample error: Database connection failed")
-
-    logger.critical("Sample critical: System failure detected")
-
-    logger.info("Logging module testing completed")
+    finally:
+        logger.info("Inventory validation process completed")
 
 
 if __name__ == "__main__":
