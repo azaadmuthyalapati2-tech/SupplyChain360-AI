@@ -3,14 +3,18 @@ import logging
 from pathlib import Path
 from logging.handlers import RotatingFileHandler
 
+from src.core.settings import get_settings
+
 
 class AppLogger:
 
     @staticmethod
     def setup_logger(name="SupplyChain360"):
 
+        settings = get_settings()
+
         logger = logging.getLogger(name)
-        logger.setLevel(logging.INFO)
+        logger.setLevel(settings.log_level)
 
         if logger.handlers:
             return logger
